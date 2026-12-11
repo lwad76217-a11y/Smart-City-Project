@@ -1,0 +1,1035 @@
+/* =====================================================
+   SMART CITY - REAL ESTATE
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #06111f;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+
+/* =====================================================
+   SIDEBAR
+   ===================================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    width: 255px;
+    height: 100vh;
+
+    background:
+        linear-gradient(180deg,
+            #071a2d 0%,
+            #061321 100%);
+
+    border-left: 1px solid rgba(53, 217, 255, 0.18);
+    border-right: none;
+
+    padding: 25px 14px;
+
+    z-index: 1000;
+
+    overflow-y: auto;
+}
+
+.sidebar-logo {
+    text-align: center;
+    padding-bottom: 15px;
+}
+
+.sidebar-logo i {
+    font-size: 28px;
+    color: #35d9ff;
+    margin-bottom: 8px;
+
+    filter:
+        drop-shadow(0 0 12px rgba(53, 217, 255, .7));
+}
+
+.sidebar-logo h2 {
+    font-size: 20px;
+    letter-spacing: .5px;
+}
+
+.sidebar-line {
+    height: 1px;
+
+    background:
+        rgba(53, 217, 255, .15);
+
+    margin: 5px 0 22px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar nav a {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 12px 14px;
+
+    color: #8fa5b8;
+    text-decoration: none;
+
+    border-radius: 12px;
+
+    transition: .3s ease;
+
+    font-size: 14px;
+}
+
+.sidebar nav a i {
+    width: 20px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.sidebar nav a:hover {
+    color: #ffffff;
+
+    background:
+        rgba(53, 217, 255, .08);
+
+    transform: translateX(3px);
+}
+
+.sidebar nav a.active {
+    color: #ffffff;
+
+    background:
+        linear-gradient(90deg,
+            rgba(53, 217, 255, .20),
+            rgba(53, 217, 255, .05));
+
+    border: 1px solid rgba(53, 217, 255, .35);
+
+    box-shadow:
+        0 0 18px rgba(53, 217, 255, .08);
+}
+
+.sidebar nav a.active i {
+    color: #35d9ff;
+}
+
+.sidebar-separator {
+    height: 1px;
+
+    background:
+        rgba(53, 217, 255, .12);
+
+    margin: 15px 10px;
+}
+
+.notification-link {
+    position: relative;
+}
+
+.notification-link b {
+    margin-left: auto;
+
+    width: 21px;
+    height: 21px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #35d9ff;
+    color: #03101d;
+
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   MAIN
+   ===================================================== */
+
+.main-content {
+    margin-right: 255px;
+    margin-left: 0;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at 75% 10%,
+            rgba(23, 111, 145, .12),
+            transparent 35%),
+
+        #06111f;
+
+    padding-bottom: 40px;
+}
+
+
+/* =====================================================
+   TOPBAR
+   ===================================================== */
+
+.topbar {
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+    border-bottom: 1px solid rgba(53, 217, 255, .12);
+
+    background:
+        rgba(4, 15, 27, .75);
+
+    backdrop-filter: blur(15px);
+
+    position: sticky;
+    top: 0;
+
+    z-index: 500;
+}
+
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.page-title i {
+    color: #35d9ff;
+    font-size: 23px;
+}
+
+.page-title h1 {
+    font-size: 25px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    direction: rtl;
+}
+
+.user-info strong {
+    display: block;
+    font-size: 14px;
+}
+
+.user-info small {
+    display: block;
+    color: #7f98ad;
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(145deg,
+            #35d9ff,
+            #0a7597);
+
+    color: white;
+
+    box-shadow:
+        0 0 18px rgba(53, 217, 255, .35);
+}
+
+
+/* =====================================================
+   HERO
+   ===================================================== */
+
+.real-estate-hero {
+    position: relative;
+
+    min-height: 330px;
+
+    margin: 35px;
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    background-image:
+        url("../images/property-02-villa-pool.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    border: 1px solid rgba(53, 217, 255, .22);
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, .35);
+}
+
+
+/* الصورة تبقى واضحة والتظليل فقط على جهة الكتابة */
+.hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(90deg,
+            rgba(2, 12, 22, 0.88) 0%,
+            rgba(2, 12, 22, 0.60) 25%,
+            rgba(2, 12, 22, 0.25) 48%,
+            rgba(2, 12, 22, 0.05) 72%,
+            rgba(2, 12, 22, 0.00) 100%);
+
+    z-index: 1;
+}
+
+
+/* الكتابة على اليسار */
+.hero-content {
+    position: absolute;
+
+    left: 35px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 2;
+
+    width: 530px;
+
+    padding: 28px 35px;
+
+    text-align: left;
+
+    background:
+        linear-gradient(90deg,
+            rgba(2, 12, 22, 0.90),
+            rgba(2, 12, 22, 0.68),
+            rgba(2, 12, 22, 0.15));
+
+    border-left: 2px solid rgba(53, 217, 255, .45);
+
+    border-radius: 0 18px 18px 0;
+
+    box-shadow:
+        15px 0 35px rgba(0, 0, 0, .18);
+}
+
+
+/* أيقونة العقارات */
+
+.hero-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background:
+        rgba(53, 217, 255, .12);
+
+    border: 1px solid rgba(53, 217, 255, .4);
+
+    color: #35d9ff;
+
+    font-size: 24px;
+
+    margin-bottom: 15px;
+
+    box-shadow:
+        0 0 25px rgba(53, 217, 255, .15);
+}
+
+
+/* عنوان خدمات العقارات */
+
+.hero-content h2 {
+    font-size: 40px;
+
+    margin-bottom: 14px;
+
+    color: #35d9ff;
+
+    text-shadow:
+        0 0 18px rgba(53, 217, 255, .25);
+}
+
+
+/* النص تحت العنوان */
+
+.hero-content p {
+    color: #ffffff;
+
+    line-height: 2;
+
+    font-size: 16px;
+
+    margin-bottom: 25px;
+
+    max-width: 500px;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, .9);
+}
+
+
+/* زر استكشاف العقارات */
+
+.hero-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px 22px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(135deg,
+            #35d9ff,
+            #0795bd);
+
+    color: #02111d;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: .3s;
+}
+
+.hero-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(53, 217, 255, .25);
+}
+
+
+/* =====================================================
+   SEARCH
+   ===================================================== */
+
+.search-section {
+    margin: 0 35px 35px;
+}
+
+.section-heading {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.section-heading h2 i {
+    color: #35d9ff;
+}
+
+.section-heading p {
+    color: #7891a5;
+
+    font-size: 13px;
+
+    margin-top: 5px;
+}
+
+.search-box {
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr 1fr auto;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    background:
+        rgba(12, 31, 48, .75);
+
+    border: 1px solid rgba(53, 217, 255, .14);
+
+    border-radius: 17px;
+}
+
+.search-box input,
+.search-box select {
+    height: 48px;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba(53, 217, 255, .18);
+
+    background: #091b2b;
+
+    color: white;
+
+    padding: 0 15px;
+
+    outline: none;
+
+    font-family: inherit;
+}
+
+.search-box input::placeholder {
+    color: #617a8e;
+}
+
+.search-box input:focus,
+.search-box select:focus {
+    border-color: #35d9ff;
+
+    box-shadow:
+        0 0 12px rgba(53, 217, 255, .12);
+}
+
+.search-box button {
+    height: 48px;
+
+    padding: 0 22px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(135deg,
+            #35d9ff,
+            #0789ad);
+
+    color: #02121f;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    transition: .3s;
+}
+
+.search-box button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(53, 217, 255, .2);
+}
+
+
+/* =====================================================
+   PROPERTIES
+   ===================================================== */
+
+.properties-section {
+    margin: 0 35px;
+}
+
+.property-count {
+    background:
+        rgba(53, 217, 255, .08);
+
+    border: 1px solid rgba(53, 217, 255, .2);
+
+    padding: 8px 15px;
+
+    border-radius: 10px;
+
+    color: #8da7b9;
+
+    font-size: 13px;
+}
+
+.property-count span {
+    color: #35d9ff;
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+.properties-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+
+/* =====================================================
+   PROPERTY CARD
+   ===================================================== */
+
+.property-card {
+    background:
+        linear-gradient(145deg,
+            rgba(14, 34, 52, .96),
+            rgba(7, 21, 34, .96));
+
+    border: 1px solid rgba(53, 217, 255, .12);
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    transition:
+        transform .3s,
+        border-color .3s,
+        box-shadow .3s;
+
+    animation: cardAppear .6s ease;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.property-card:hover {
+    transform: translateY(-7px);
+
+    border-color:
+        rgba(53, 217, 255, .4);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, .35),
+
+        0 0 20px rgba(53, 217, 255, .06);
+}
+
+
+/* =====================================================
+   PROPERTY IMAGE
+   ===================================================== */
+
+.property-image {
+    position: relative;
+
+    height: 220px;
+
+    overflow: hidden;
+}
+
+.property-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: .5s;
+}
+
+.property-card:hover .property-image img {
+    transform: scale(1.07);
+}
+
+
+/* =====================================================
+   STATUS
+   ===================================================== */
+
+.status {
+    position: absolute;
+
+    top: 14px;
+    right: 14px;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    backdrop-filter: blur(8px);
+}
+
+.status.sale {
+    background:
+        rgba(53, 217, 255, .9);
+
+    color: #02121d;
+}
+
+.status.rent {
+    background:
+        rgba(17, 39, 58, .9);
+
+    color: #35d9ff;
+
+    border: 1px solid rgba(53, 217, 255, .35);
+}
+
+
+/* =====================================================
+   FAVORITE
+   ===================================================== */
+
+.favorite {
+    position: absolute;
+
+    top: 13px;
+    left: 13px;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 255, 255, .15);
+
+    background:
+        rgba(2, 12, 21, .6);
+
+    backdrop-filter: blur(8px);
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.favorite:hover {
+    color: #35d9ff;
+
+    border-color: #35d9ff;
+
+    transform: scale(1.08);
+}
+
+.favorite.liked {
+    color: #35d9ff;
+
+    background:
+        rgba(53, 217, 255, .12);
+}
+
+
+/* =====================================================
+   INFO
+   ===================================================== */
+
+.property-info {
+    padding: 18px;
+}
+
+.property-info h3 {
+    font-size: 18px;
+
+    margin-bottom: 8px;
+}
+
+.location {
+    color: #7d98aa;
+
+    font-size: 12px;
+
+    margin-bottom: 15px;
+}
+
+.location i {
+    color: #35d9ff;
+
+    margin-left: 5px;
+}
+
+
+/* =====================================================
+   DETAILS
+   ===================================================== */
+
+.details {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    padding-bottom: 16px;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, .07);
+}
+
+.details span {
+    color: #91a8b9;
+
+    font-size: 11px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+}
+
+.details i {
+    color: #35d9ff;
+}
+
+
+/* =====================================================
+   BOTTOM
+   ===================================================== */
+
+.property-bottom {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding-top: 15px;
+}
+
+.property-bottom strong {
+    color: #35d9ff;
+
+    font-size: 17px;
+}
+
+.property-bottom button {
+    border: 1px solid rgba(53, 217, 255, .3);
+
+    background:
+        rgba(53, 217, 255, .06);
+
+    color: #35d9ff;
+
+    border-radius: 8px;
+
+    padding: 7px 12px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    transition: .3s;
+}
+
+.property-bottom button:hover {
+    background: #35d9ff;
+
+    color: #03111d;
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.footer {
+    margin: 50px 35px 0;
+
+    padding: 25px;
+
+    border-top:
+        1px solid rgba(53, 217, 255, .12);
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #6e879a;
+
+    font-size: 12px;
+}
+
+.footer div {
+    color: #35d9ff;
+
+    font-weight: bold;
+}
+
+.footer i {
+    margin-left: 7px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 1200px) {
+
+    .properties-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 850px) {
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        margin-right: 210px;
+        margin-left: 0;
+    }
+
+    .search-box {
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .hero-content {
+        width: 70%;
+        left: 25px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .sidebar {
+        position: relative;
+
+        width: 100%;
+
+        height: auto;
+    }
+
+    .main-content {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .real-estate-hero {
+        margin: 20px;
+
+        min-height: 400px;
+    }
+
+    .hero-content {
+        left: 15px;
+
+        width: calc(100% - 30px);
+
+        padding: 25px;
+
+        text-align: left;
+    }
+
+    .hero-content h2 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+
+        line-height: 1.9;
+    }
+
+    .search-section,
+    .properties-section {
+        margin-left: 20px;
+
+        margin-right: 20px;
+    }
+
+    .search-box {
+        grid-template-columns: 1fr;
+    }
+
+    .properties-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        margin-left: 20px;
+
+        margin-right: 20px;
+
+        flex-direction: column;
+
+        gap: 10px;
+    }
+}
+
+/* تثبيت القائمة الجانبية على يمين صفحة العقارات */
+@media (min-width: 651px) {
+    .sidebar {
+        right: 0 !important;
+        left: auto !important;
+    }
+
+    .main-content {
+        margin-right: 255px !important;
+        margin-left: 0 !important;
+    }
+}
+
+@media (max-width: 850px) and (min-width: 651px) {
+    .main-content {
+        margin-right: 210px !important;
+        margin-left: 0 !important;
+    }
+}

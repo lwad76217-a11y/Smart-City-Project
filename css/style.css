@@ -1,0 +1,2328 @@
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #020c18;
+    color: #ffffff;
+    direction: rtl;
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 330px;
+    height: 100vh;
+    min-height: 700px;
+
+    background:
+        linear-gradient(180deg,
+            #071b2e 0%,
+            #061729 50%,
+            #041321 100%);
+
+    border-right: 1px solid rgba(45, 211, 240, 0.16);
+
+    z-index: 1000;
+
+    padding: 28px 14px 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow:
+        8px 0 35px rgba(0, 0, 0, 0.28);
+
+    transition: transform 0.35s ease;
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.sidebar-logo {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding-bottom: 25px;
+    margin-bottom: 8px;
+}
+
+.sidebar-logo-icon {
+    height: 88px;
+    width: 130px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #25e2ed;
+    font-size: 70px;
+
+    position: relative;
+    margin-bottom: 2px;
+
+    filter:
+        drop-shadow(0 0 10px rgba(37, 226, 237, 0.25));
+}
+
+.sidebar-logo-icon::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 2px;
+    left: 5px;
+    right: 5px;
+
+    height: 2px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            #26dfe9,
+            transparent);
+}
+
+.sidebar-logo-text {
+    text-align: center;
+    direction: ltr;
+}
+
+.sidebar-logo-text h1 {
+    font-size: 25px;
+    letter-spacing: 1.5px;
+    color: #f4f8fb;
+    margin-bottom: 4px;
+}
+
+.sidebar-logo-text span {
+    font-size: 14px;
+    color: #a9b8c6;
+}
+
+
+/* =====================================================
+   MENU
+===================================================== */
+
+.sidebar-menu {
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 2px 0;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(44, 215, 236, 0.35) transparent;
+}
+
+.sidebar-menu::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background:
+        rgba(44, 215, 236, 0.35);
+
+    border-radius: 10px;
+}
+
+
+/* =====================================================
+   LINKS
+===================================================== */
+
+.side-link {
+    width: 100%;
+    min-height: 52px;
+
+    padding: 0 27px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+
+    color: #e5edf4;
+    text-decoration: none;
+
+    border-radius: 0 12px 12px 0;
+
+    margin: 1px 0;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    position: relative;
+
+    transition: 0.25s ease;
+}
+
+.side-link i {
+    width: 28px;
+
+    text-align: center;
+
+    font-size: 23px;
+
+    color: #d8e7f2;
+
+    flex-shrink: 0;
+
+    transition: 0.25s;
+}
+
+.side-link span {
+    white-space: nowrap;
+}
+
+.side-link:hover {
+    background:
+        rgba(35, 115, 153, 0.20);
+
+    color: #ffffff;
+
+    transform: translateX(-3px);
+}
+
+.side-link:hover i {
+    color: #28deee;
+}
+
+
+/* =====================================================
+   ACTIVE LINK
+===================================================== */
+
+.side-link.active {
+    background:
+        linear-gradient(90deg,
+            rgba(29, 127, 158, 0.34),
+            rgba(29, 100, 132, 0.22));
+
+    color: white;
+}
+
+.side-link.active::before {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 5px;
+
+    background: #24d9df;
+
+    border-radius: 0 5px 5px 0;
+
+    box-shadow:
+        0 0 14px rgba(36, 217, 223, 0.7);
+}
+
+
+/* =====================================================
+   DIVIDER
+===================================================== */
+
+.sidebar-divider {
+    width: 85%;
+    height: 1px;
+
+    background:
+        rgba(148, 186, 209, 0.13);
+
+    margin: 13px auto;
+}
+
+
+/* =====================================================
+   NOTIFICATION
+===================================================== */
+
+.side-notification {
+    margin-right: auto;
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ff5960;
+
+    color: white;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   SIDEBAR FOOTER
+===================================================== */
+
+.sidebar-footer {
+    border-top:
+        1px solid rgba(148, 186, 209, 0.12);
+
+    padding-top: 25px;
+
+    text-align: center;
+
+    margin-top: 8px;
+}
+
+.sidebar-footer p {
+    color: #aebbc6;
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.sidebar-footer span {
+    color: #728594;
+    font-size: 12px;
+    direction: ltr;
+    display: block;
+}
+
+
+/* =====================================================
+   SIDEBAR TOGGLE
+===================================================== */
+
+.sidebar-toggle {
+    position: fixed;
+
+    top: 105px;
+    left: 330px;
+
+    width: 45px;
+    height: 45px;
+
+    border:
+        1px solid rgba(80, 220, 240, 0.45);
+
+    border-radius: 0 10px 10px 0;
+
+    background:
+        rgba(5, 28, 47, 0.95);
+
+    color: #ffffff;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    z-index: 2000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        left 0.35s ease,
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.sidebar-toggle:hover {
+    background: #18cfe5;
+    color: #031321;
+
+    box-shadow:
+        0 0 18px rgba(24, 207, 229, 0.35);
+}
+
+
+/* =====================================================
+   SIDEBAR HIDDEN
+===================================================== */
+
+body.sidebar-hidden .sidebar {
+    transform: translateX(-100%);
+}
+
+body.sidebar-hidden .smart-city-page {
+    width: 100%;
+    margin-left: 0;
+}
+
+body.sidebar-hidden .sidebar-toggle {
+    left: 0;
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.smart-city-page {
+    width: calc(100% - 330px);
+
+    margin-left: 330px;
+
+    min-height: 100vh;
+
+    background: #020c18;
+
+    transition:
+        width 0.35s ease,
+        margin-left 0.35s ease;
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar {
+    height: 88px;
+    width: 100%;
+
+    padding: 0 4%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background:
+        linear-gradient(90deg,
+            rgba(2, 18, 36, 0.99),
+            rgba(3, 28, 52, 0.98));
+
+    border-bottom:
+        1px solid rgba(80, 205, 255, 0.10);
+
+    position: relative;
+
+    z-index: 100;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    flex: 1;
+}
+
+.nav-links a {
+    color: #f2f6fa;
+
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    padding: 14px 17px;
+
+    border-radius: 30px;
+
+    position: relative;
+
+    transition: 0.3s ease;
+
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: #35dcf3;
+
+    background:
+        rgba(53, 220, 243, 0.07);
+}
+
+.nav-links a.active {
+    background:
+        rgba(45, 98, 145, 0.28);
+}
+
+.nav-links a.active::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -9px;
+    left: 20px;
+    right: 20px;
+
+    height: 2px;
+
+    background: #28d9ef;
+}
+
+
+/* =====================================================
+   NAV ACTIONS
+===================================================== */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    direction: ltr;
+
+    min-width: 190px;
+
+    justify-content: flex-end;
+}
+
+.notification {
+    width: 43px;
+    height: 43px;
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 24px;
+
+    position: relative;
+
+    cursor: pointer;
+}
+
+.notification-number {
+    position: absolute;
+
+    top: -4px;
+    right: -5px;
+
+    width: 19px;
+    height: 19px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ff4353;
+
+    border-radius: 50%;
+
+    color: white;
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.nav-login {
+    height: 50px;
+
+    padding: 0 21px;
+
+    border-radius: 30px;
+
+    border:
+        1px solid rgba(182, 223, 244, 0.48);
+
+    background:
+        rgba(10, 31, 54, 0.72);
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.nav-login:hover {
+    border-color: #35d9ef;
+
+    background:
+        rgba(30, 81, 119, 0.75);
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+    height: 802px;
+    min-height: 802px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background-image:
+        url("../images/city.png");
+
+    background-size: cover;
+
+    background-position: center center;
+
+    background-repeat: no-repeat;
+}
+
+
+/* =====================================================
+   HERO OVERLAY
+   تحسين التباين مع صورة المدينة
+===================================================== */
+
+.hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+
+        /* تدرج جانبي للنص */
+        linear-gradient(90deg,
+            rgba(1, 13, 26, 0.96) 0%,
+            rgba(1, 15, 29, 0.82) 20%,
+            rgba(2, 17, 31, 0.42) 42%,
+            rgba(2, 17, 31, 0.08) 68%,
+            rgba(2, 17, 31, 0.02) 100%),
+
+        /* تدرج سفلي خلف المناطق */
+        linear-gradient(180deg,
+            rgba(2, 13, 25, 0.08) 25%,
+            rgba(2, 13, 25, 0.16) 43%,
+            rgba(2, 13, 25, 0.62) 68%,
+            rgba(1, 10, 20, 0.98) 100%),
+
+        /* طبقة توحيد ألوان */
+        rgba(2, 16, 30, 0.12);
+
+    z-index: 1;
+}
+
+
+/* =====================================================
+   HERO CONTENT
+===================================================== */
+
+.hero-content {
+    position: absolute;
+
+    z-index: 10;
+
+    top: 67px;
+    left: 6%;
+
+    width: 510px;
+
+    text-align: left;
+}
+
+.small-title {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    color: #eaf5fa;
+
+    font-size: 19px;
+
+    margin-bottom: 12px;
+}
+
+.small-title span {
+    width: 55px;
+    height: 2px;
+
+    background: #25d8ef;
+
+    box-shadow:
+        0 0 10px rgba(37, 216, 239, 0.45);
+}
+
+.hero-content h1 {
+    font-size: 67px;
+
+    line-height: 1;
+
+    font-weight: 800;
+
+    letter-spacing: -2px;
+
+    margin-bottom: 16px;
+
+    color: white;
+
+    text-shadow:
+        0 4px 25px rgba(0, 0, 0, 0.45);
+}
+
+.hero-content h1 span {
+    color: #20d6ef;
+
+    text-shadow:
+        0 0 20px rgba(32, 214, 239, 0.28);
+}
+
+.hero-content h2 {
+    font-size: 28px;
+
+    line-height: 1.4;
+
+    margin-bottom: 17px;
+
+    color: #ffffff;
+
+    font-weight: 700;
+
+    text-shadow:
+        0 3px 15px rgba(0, 0, 0, 0.45);
+}
+
+.hero-content p {
+    font-size: 16px;
+
+    line-height: 1.9;
+
+    color: #e3edf4;
+
+    margin-bottom: 25px;
+
+    text-align: left;
+
+    text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+
+/* =====================================================
+   HERO BUTTONS
+===================================================== */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    direction: ltr;
+}
+
+.explore-button,
+.hero-login-button {
+    height: 55px;
+
+    padding: 0 27px;
+
+    border-radius: 30px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.explore-button {
+    border: none;
+
+    background:
+        linear-gradient(90deg,
+            #25dbea,
+            #1bb9ed);
+
+    color: #021321;
+
+    box-shadow:
+        0 8px 25px rgba(20, 193, 226, 0.20);
+}
+
+.explore-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px rgba(20, 193, 226, 0.30);
+}
+
+.hero-login-button {
+    border:
+        1px solid rgba(255, 255, 255, 0.82);
+
+    background:
+        rgba(2, 19, 34, 0.62);
+
+    color: white;
+
+    backdrop-filter: blur(6px);
+}
+
+.hero-login-button:hover {
+    background:
+        rgba(17, 59, 83, 0.80);
+
+    border-color: #35d9ef;
+}
+
+
+/* =====================================================
+   RIGHT MESSAGE
+===================================================== */
+
+.right-message {
+    position: absolute;
+
+    z-index: 7;
+
+    top: 60px;
+    right: 10%;
+
+    width: 230px;
+
+    text-align: center;
+
+    color: white;
+
+    text-shadow:
+        0 3px 15px rgba(0, 0, 0, 0.5);
+}
+
+.right-message span {
+    display: block;
+
+    height: 2px;
+
+    width: 70px;
+
+    background: #25d8ef;
+
+    margin: 0 auto 18px;
+
+    box-shadow:
+        0 0 10px rgba(37, 216, 239, 0.4);
+}
+
+.right-message p {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.right-message strong {
+    font-size: 23px;
+
+    display: block;
+
+    margin-bottom: 18px;
+}
+
+
+/* =====================================================
+   ZONES CONTAINER
+   التعديل الرئيسي لملاحظة الدكتور
+===================================================== */
+
+.zones {
+    position: absolute;
+
+    z-index: 20;
+
+    left: 4%;
+    right: 4%;
+
+    bottom: 24px;
+
+    height: 350px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    grid-template-rows:
+        repeat(2, 1fr);
+
+    gap: 17px;
+
+    /*
+       طبقة موحدة خلف جميع المناطق
+       حتى لا تبدو الصور كأنها ألوان منفصلة
+    */
+
+    padding: 12px;
+
+    border-radius: 23px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(2, 20, 35, 0.72),
+            rgba(3, 30, 48, 0.52));
+
+    border:
+        1px solid rgba(121, 211, 230, 0.16);
+
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+    backdrop-filter: blur(8px);
+}
+
+
+/* =====================================================
+   ZONE CARD
+===================================================== */
+
+.zone-card {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 15px;
+
+    border:
+        1px solid rgba(102, 209, 230, 0.34);
+
+    background-color: #0a2033;
+
+    background-size: cover;
+
+    background-position: center;
+
+    cursor: pointer;
+
+    padding: 0;
+
+    color: white;
+
+    text-align: right;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+
+    /*
+       توحيد مظهر صور المناطق
+    */
+
+    filter:
+        saturate(0.78) brightness(0.88);
+}
+
+
+/* توحيد لون الصور عند المرور */
+
+.zone-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #38e4fa;
+
+    box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.50),
+        0 0 18px rgba(43, 214, 238, 0.12);
+
+    filter:
+        saturate(0.95) brightness(1);
+}
+
+
+/* =====================================================
+   صور المناطق
+===================================================== */
+
+.residential {
+    background-image:
+        url("../images/residential.jpg");
+}
+
+.healthcare {
+    background-image:
+        url("../images/healthcare.jpg");
+}
+
+.education {
+    background-image:
+        url("../images/education.jpg");
+}
+
+.transportation {
+    background-image:
+        url("../images/transportation.jpg");
+}
+
+.commercial {
+    background-image:
+        url("../images/commercial.jpg");
+}
+
+.environmental {
+    background-image:
+        url("../images/environmental.jpg");
+}
+
+.emergency {
+    background-image:
+        url("../images/emergency.jpg");
+}
+
+.city-center {
+    background-image:
+        url("../images/city-center.jpg");
+}
+
+
+/* =====================================================
+   ZONE OVERLAY
+   أهم تعديل للوضوح
+===================================================== */
+
+.zone-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    /*
+       طبقة موحدة فوق كل الصور
+       تجعل الألوان متقاربة والنص واضح
+    */
+
+    background:
+
+        linear-gradient(180deg,
+            rgba(2, 18, 32, 0.28) 0%,
+            rgba(2, 18, 32, 0.38) 35%,
+            rgba(2, 13, 25, 0.72) 67%,
+            rgba(1, 10, 20, 0.97) 100%);
+
+    transition:
+        background 0.3s ease;
+}
+
+.zone-card:hover .zone-overlay {
+    background:
+        linear-gradient(180deg,
+            rgba(2, 21, 35, 0.18) 0%,
+            rgba(2, 18, 31, 0.32) 35%,
+            rgba(2, 13, 25, 0.70) 67%,
+            rgba(1, 10, 20, 0.94) 100%);
+}
+
+
+/* =====================================================
+   ZONES CONTAINER
+   PREMIUM BLACK GLASS DESIGN
+===================================================== */
+
+.zones {
+    position: absolute;
+
+    z-index: 20;
+
+    left: 4%;
+    right: 4%;
+    bottom: 24px;
+
+    height: 350px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+
+    gap: 14px;
+
+    padding: 14px;
+
+    /* الصندوق الأسود الزجاجي الكبير */
+    background:
+        linear-gradient(145deg,
+            rgba(5, 25, 40, 0.88),
+            rgba(2, 13, 24, 0.94));
+
+    border:
+        1px solid rgba(137, 224, 235, 0.18);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 25px 65px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        inset 0 0 35px rgba(42, 182, 204, 0.035);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+
+/* =====================================================
+   ZONE CARD
+   بدون صور
+===================================================== */
+
+.zone-card {
+    position: relative;
+
+    overflow: hidden;
+
+    min-width: 0;
+
+    border-radius: 16px;
+
+    border:
+        1px solid rgba(154, 220, 230, 0.12);
+
+    /* كل البطاقات نفس اللون */
+    background:
+        linear-gradient(145deg,
+            rgba(15, 40, 56, 0.88),
+            rgba(5, 22, 35, 0.94));
+
+    cursor: pointer;
+
+    padding: 0;
+
+    color: #ffffff;
+
+    text-align: right;
+
+    font-family: inherit;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* لمعة خفيفة أعلى كل بطاقة */
+
+.zone-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 18%;
+    right: 18%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(94, 225, 237, 0.55),
+            transparent);
+
+    opacity: 0.55;
+
+    transition: 0.3s ease;
+}
+
+
+/* توهج خفيف جدًا خلف الأيقونة */
+
+.zone-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 120px;
+    height: 120px;
+
+    top: -65px;
+    right: -45px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(49, 207, 225, 0.13),
+            transparent 70%);
+
+    pointer-events: none;
+
+    transition: 0.35s ease;
+}
+
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+.zone-card:hover {
+
+    transform: translateY(-5px);
+
+    border-color:
+        rgba(82, 220, 235, 0.48);
+
+    background:
+        linear-gradient(145deg,
+            rgba(18, 52, 68, 0.96),
+            rgba(5, 25, 39, 0.98));
+
+    box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.38),
+        0 0 22px rgba(42, 206, 224, 0.08);
+}
+
+.zone-card:hover::before {
+    opacity: 1;
+}
+
+.zone-card:hover::after {
+    transform: scale(1.25);
+
+    background:
+        radial-gradient(circle,
+            rgba(49, 207, 225, 0.20),
+            transparent 70%);
+}
+
+
+/* =====================================================
+   إزالة صور المناطق القديمة
+===================================================== */
+
+.residential,
+.healthcare,
+.education,
+.transportation,
+.commercial,
+.environmental,
+.emergency,
+.city-center {
+
+    background-image: none !important;
+}
+
+
+/* =====================================================
+   ZONE OVERLAY
+===================================================== */
+
+.zone-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+    background:
+        linear-gradient(135deg,
+            rgba(255, 255, 255, 0.025),
+            transparent 45%);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   SMART CITY - MAIN ZONES
+   DESIGN MATCHING THE REFERENCE IMAGE
+========================================================= */
+
+.zones {
+    position: absolute;
+    z-index: 20;
+
+    left: 3%;
+    right: 3%;
+    bottom: 20px;
+
+    height: 390px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+
+    gap: 18px;
+
+    padding: 82px 20px 20px;
+
+    border-radius: 28px;
+
+    /* الزجاج الأسود */
+    background:
+        linear-gradient(135deg,
+            rgba(4, 24, 40, 0.82),
+            rgba(3, 18, 32, 0.72));
+
+    border: 1px solid rgba(114, 213, 235, 0.38);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.60),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 0 40px rgba(36, 191, 220, 0.05);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+
+/* =========================================================
+   ZONES TITLE
+========================================================= */
+
+.zones::before {
+    content: "المناطق الرئيسية";
+
+    position: absolute;
+
+    top: 22px;
+    right: 28px;
+
+    color: #ffffff;
+
+    font-size: 27px;
+    font-weight: 800;
+
+    text-shadow:
+        0 3px 15px rgba(0, 0, 0, 0.65);
+}
+
+.zones::after {
+    content: "اكتشف المناطق المختلفة في مدينتنا الذكية";
+
+    position: absolute;
+
+    top: 58px;
+    right: 29px;
+
+    color: rgba(224, 243, 247, 0.75);
+
+    font-size: 13px;
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   ZONE CARD
+========================================================= */
+
+.zone-card {
+    position: relative;
+
+    min-width: 0;
+    overflow: hidden;
+
+    display: block;
+
+    padding: 0;
+
+    border-radius: 15px;
+
+    border: 1px solid rgba(135, 215, 231, 0.35);
+
+    background:
+        linear-gradient(135deg,
+            rgba(20, 50, 68, 0.82),
+            rgba(5, 25, 40, 0.88));
+
+    color: #ffffff;
+
+    text-align: right;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+
+/* لمعان خفيف أعلى البطاقة */
+
+.zone-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 12%;
+    right: 12%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.35),
+            transparent);
+
+    opacity: 0.7;
+}
+
+
+/* Glow خلف البطاقة */
+
+.zone-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 130px;
+    height: 130px;
+
+    top: -70px;
+    right: -55px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(67, 216, 235, 0.13),
+            transparent 70%);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.zone-card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(74, 224, 240, 0.75);
+
+    background:
+        linear-gradient(135deg,
+            rgba(19, 58, 76, 0.92),
+            rgba(5, 27, 43, 0.96));
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.45),
+        0 0 22px rgba(55, 213, 233, 0.12);
+}
+
+
+/* =========================================================
+   REMOVE OLD IMAGES
+========================================================= */
+
+.residential,
+.healthcare,
+.education,
+.transportation,
+.commercial,
+.environmental,
+.emergency,
+.city-center {
+    background-image: none !important;
+}
+
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.zone-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+    background:
+        linear-gradient(135deg,
+            rgba(255, 255, 255, 0.025),
+            transparent 55%);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.zone-content {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 5;
+
+    padding: 15px 17px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.zone-icon {
+    position: absolute;
+
+    left: 17px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 61px;
+    height: 61px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(2, 18, 30, 0.72);
+
+    border: 2px solid currentColor;
+
+    font-size: 25px;
+
+    box-shadow:
+        0 0 16px currentColor,
+        inset 0 0 12px rgba(255, 255, 255, 0.04);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.zone-card:hover .zone-icon {
+    transform:
+        translateY(-50%) scale(1.07);
+
+    box-shadow:
+        0 0 25px currentColor,
+        inset 0 0 15px rgba(255, 255, 255, 0.07);
+}
+
+
+/* =========================================================
+   TEXT
+========================================================= */
+
+.zone-text {
+    position: absolute;
+
+    right: 62px;
+    left: 68px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    text-align: right;
+
+    padding: 0;
+}
+
+.zone-text h3 {
+    margin: 0 0 8px;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    color: #ffffff;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.zone-text p {
+    margin: 0;
+
+    max-width: 150px;
+
+    font-size: 11px;
+
+    line-height: 1.65;
+
+    color: rgba(235, 247, 250, 0.78);
+
+    white-space: normal;
+
+    text-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.zone-arrow {
+    position: absolute;
+
+    right: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(2, 18, 30, 0.65);
+
+    border: 1px solid rgba(225, 245, 248, 0.55);
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.zone-card:hover .zone-arrow {
+    transform:
+        translateY(-50%) translateX(-4px);
+
+    background: rgba(55, 211, 230, 0.15);
+
+    border-color: #5ce5ef;
+}
+
+
+/* =========================================================
+   DIFFERENT COLORS FOR THE 8 AREAS
+========================================================= */
+
+/* 1 - Residential */
+.zone-card:nth-child(1) .zone-icon {
+    color: #20d9ef;
+}
+
+/* 2 - Healthcare */
+.zone-card:nth-child(2) .zone-icon {
+    color: #ff6268;
+}
+
+/* 3 - Education */
+.zone-card:nth-child(3) .zone-icon {
+    color: #a66cff;
+}
+
+/* 4 - Transportation */
+.zone-card:nth-child(4) .zone-icon {
+    color: #27d8ed;
+}
+
+/* 5 - Commercial */
+.zone-card:nth-child(5) .zone-icon {
+    color: #ffad32;
+}
+
+/* 6 - Environmental */
+.zone-card:nth-child(6) .zone-icon {
+    color: #19e5a5;
+}
+
+/* 7 - Emergency */
+.zone-card:nth-child(7) .zone-icon {
+    color: #ff6268;
+}
+
+/* 8 - City Center */
+.zone-card:nth-child(8) .zone-icon {
+    color: #51d8ef;
+}
+
+
+/* =========================================================
+   COLORED CARD BORDERS
+========================================================= */
+
+.zone-card:nth-child(1):hover {
+    border-color: rgba(32, 217, 239, 0.75);
+}
+
+.zone-card:nth-child(2):hover {
+    border-color: rgba(255, 98, 104, 0.75);
+}
+
+.zone-card:nth-child(3):hover {
+    border-color: rgba(166, 108, 255, 0.75);
+}
+
+.zone-card:nth-child(4):hover {
+    border-color: rgba(39, 216, 237, 0.75);
+}
+
+.zone-card:nth-child(5):hover {
+    border-color: rgba(255, 173, 50, 0.75);
+}
+
+.zone-card:nth-child(6):hover {
+    border-color: rgba(25, 229, 165, 0.75);
+}
+
+.zone-card:nth-child(7):hover {
+    border-color: rgba(255, 98, 104, 0.75);
+}
+
+.zone-card:nth-child(8):hover {
+    border-color: rgba(81, 216, 239, 0.75);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+    .zones {
+        left: 3%;
+        right: 3%;
+
+        height: 390px;
+
+        padding: 78px 14px 14px;
+
+        gap: 12px;
+
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+    }
+
+    .zones::before {
+        right: 20px;
+        font-size: 23px;
+    }
+
+    .zones::after {
+        right: 21px;
+        font-size: 11px;
+    }
+
+    .zone-icon {
+        width: 48px;
+        height: 48px;
+
+        left: 14px;
+
+        font-size: 20px;
+    }
+
+    .zone-text {
+        right: 52px;
+        left: 55px;
+    }
+
+    .zone-text h3 {
+        font-size: 15px;
+    }
+
+    .zone-text p {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .zones {
+        position: relative;
+
+        left: auto;
+        right: auto;
+        bottom: auto;
+
+        width: calc(100% - 24px);
+
+        height: auto;
+
+        margin: 35px 12px 25px;
+
+        padding: 75px 10px 10px;
+
+        grid-template-columns: 1fr;
+
+        grid-template-rows: repeat(8, 125px);
+
+        gap: 10px;
+
+        border-radius: 20px;
+    }
+
+    .zones::before {
+        top: 20px;
+        right: 18px;
+
+        font-size: 21px;
+    }
+
+    .zones::after {
+        top: 50px;
+        right: 19px;
+
+        font-size: 10px;
+    }
+
+    .zone-card {
+        min-height: 125px;
+    }
+
+    .zone-icon {
+        width: 48px;
+        height: 48px;
+
+        left: 15px;
+
+        font-size: 20px;
+    }
+
+    .zone-text {
+        right: 55px;
+        left: 58px;
+    }
+
+    .zone-text h3 {
+        font-size: 16px;
+    }
+
+    .zone-text p {
+        font-size: 10px;
+    }
+
+    .zone-arrow {
+        right: 10px;
+
+        width: 28px;
+        height: 28px;
+    }
+}
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+.statistics {
+    height: 134px;
+
+    width: 100%;
+
+    background:
+        linear-gradient(90deg,
+            #031321,
+            #041a2d,
+            #031321);
+
+    border-top:
+        1px solid rgba(90, 190, 225, 0.25);
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 4%;
+
+    gap: 25px;
+}
+
+.stat-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    min-width: 150px;
+}
+
+.stat-item>i {
+    font-size: 29px;
+
+    color: #21d9ef;
+
+    filter:
+        drop-shadow(0 0 7px rgba(33, 217, 239, 0.22));
+}
+
+.stat-item div {
+    display: flex;
+
+    flex-direction: column;
+
+    text-align: right;
+}
+
+.stat-item strong {
+    color: #22d8f1;
+
+    font-size: 23px;
+
+    margin-bottom: 4px;
+}
+
+.stat-item span {
+    color: #b4c2ce;
+
+    font-size: 12px;
+}
+
+.stat-line {
+    height: 43px;
+
+    width: 1px;
+
+    background:
+        rgba(140, 194, 220, 0.42);
+}
+
+.future-text {
+    margin-left: auto;
+
+    color: #98a7b3;
+
+    font-size: 16px;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1250px) {
+
+    .sidebar {
+        width: 290px;
+    }
+
+    .smart-city-page {
+        width: calc(100% - 290px);
+        margin-left: 290px;
+    }
+
+    .sidebar-toggle {
+        left: 290px;
+    }
+
+    .side-link {
+        font-size: 15px;
+        gap: 17px;
+        padding: 0 20px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+        padding: 12px 10px;
+    }
+
+    .hero-content {
+        width: 430px;
+    }
+
+    .hero-content h1 {
+        font-size: 55px;
+    }
+
+    .zones {
+        left: 3%;
+        right: 3%;
+        gap: 11px;
+    }
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 950px) {
+
+    .sidebar {
+        width: 240px;
+    }
+
+    .smart-city-page {
+        width: calc(100% - 240px);
+        margin-left: 240px;
+    }
+
+    .sidebar-toggle {
+        left: 240px;
+    }
+
+    .side-link {
+        font-size: 14px;
+        gap: 12px;
+        padding: 0 15px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        min-height: 900px;
+        height: auto;
+    }
+
+    .hero-content {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        width: 90%;
+
+        margin: auto;
+
+        padding-top: 50px;
+
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+    }
+
+    .hero-content p {
+        text-align: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .right-message {
+        display: none;
+    }
+
+    .zones {
+        position: absolute;
+        z-index: 20;
+
+        left: 4%;
+        right: 4%;
+        bottom: 25px;
+
+        height: 360px;
+
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 16px;
+
+        padding: 18px;
+
+        background:
+            linear-gradient(135deg,
+                rgba(2, 20, 34, 0.88),
+                rgba(1, 11, 21, 0.92));
+
+        border: 1px solid rgba(117, 218, 230, 0.20);
+
+        border-radius: 24px;
+
+        box-shadow:
+            0 25px 65px rgba(0, 0, 0, 0.60),
+            inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+    }
+
+    .zone-card {
+        min-height: 150px;
+    }
+
+    .statistics {
+        height: auto;
+
+        padding: 25px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+    .future-text {
+        width: 100%;
+
+        margin: 10px 0 0;
+
+        text-align: center;
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        width: 75px;
+
+        padding: 15px 7px;
+    }
+
+    .smart-city-page {
+        width: calc(100% - 75px);
+        margin-left: 75px;
+    }
+
+    .sidebar-toggle {
+        left: 75px;
+        top: 85px;
+    }
+
+    body.sidebar-hidden .sidebar-toggle {
+        left: 0;
+    }
+
+    .sidebar-logo-text,
+    .side-link span,
+    .side-notification,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .sidebar-logo-icon {
+        font-size: 38px;
+
+        width: 100%;
+
+        height: 55px;
+    }
+
+    .side-link {
+        justify-content: center;
+
+        padding: 0;
+
+        border-radius: 10px;
+
+        min-height: 48px;
+    }
+
+    .side-link i {
+        font-size: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 39px;
+    }
+
+    .hero-content h2 {
+        font-size: 20px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .zones {
+        grid-template-columns: 1fr;
+
+        padding: 8px;
+
+        border-radius: 18px;
+    }
+
+    .zone-card {
+        min-height: 155px;
+    }
+
+    .statistics {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        height: auto;
+
+        padding: 25px;
+    }
+
+    .stat-line {
+        display: none;
+    }
+
+    .future-text {
+        white-space: normal;
+    }
+}
+
+
+/* =====================================================
+   SIDEBAR OVERRIDES
+   نقل القائمة الجانبية إلى اليمين فقط
+   مع الحفاظ على بقية تصميم الصفحة
+===================================================== */
+
+.sidebar {
+    left: auto;
+    right: 0;
+    border-right: none;
+    border-left: 1px solid rgba(45, 211, 240, 0.16);
+    box-shadow: -8px 0 35px rgba(0, 0, 0, 0.28);
+}
+
+.side-link {
+    border-radius: 12px 0 0 12px;
+}
+
+.side-link:hover {
+    transform: translateX(3px);
+}
+
+.side-link.active::before {
+    right: auto;
+    left: 0;
+    border-radius: 5px 0 0 5px;
+}
+
+.sidebar-toggle {
+    left: auto;
+    right: 330px;
+    border-radius: 10px 0 0 10px;
+    transition:
+        right 0.35s ease,
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+body.sidebar-hidden .sidebar {
+    transform: translateX(100%);
+}
+
+body.sidebar-hidden .smart-city-page {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+body.sidebar-hidden .sidebar-toggle {
+    left: auto;
+    right: 0;
+}
+
+.smart-city-page {
+    margin-left: 0;
+    margin-right: 330px;
+    transition:
+        width 0.35s ease,
+        margin-right 0.35s ease;
+}
+
+/* الشاشات المتوسطة */
+@media (max-width: 1250px) {
+    .smart-city-page {
+        margin-left: 0;
+        margin-right: 290px;
+    }
+
+    .sidebar-toggle {
+        left: auto;
+        right: 290px;
+    }
+}
+
+/* الأجهزة اللوحية */
+@media (max-width: 950px) {
+    .smart-city-page {
+        margin-left: 0;
+        margin-right: 240px;
+    }
+
+    .sidebar-toggle {
+        left: auto;
+        right: 240px;
+    }
+}
+
+/* الهواتف */
+@media (max-width: 600px) {
+    .smart-city-page {
+        margin-left: 0;
+        margin-right: 75px;
+    }
+
+    .sidebar-toggle {
+        left: auto;
+        right: 75px;
+    }
+
+    body.sidebar-hidden .sidebar-toggle {
+        left: auto;
+        right: 0;
+    }
+}
